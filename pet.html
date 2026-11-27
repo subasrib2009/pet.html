@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paws and Tails | Pet Care</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fffaf3;
+    color: #49352d;
+}
+
+header {
+    background: #fffaf3;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px #0001;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #b86e45;
+}
+
+nav a {
+    text-decoration: none;
+    color: #49352d;
+    margin-left: 20px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+nav a:hover {
+    color: #d88758;
+}
+
+section {
+    display: none;
+    min-height: 85vh;
+    padding: 65px 8%;
+    animation: fade 0.5s;
+}
+
+section.active {
+    display: block;
+}
+
+@keyframes fade {
+    from {opacity: 0; transform: translateY(10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* HOME */
+
+#home {
+    background: linear-gradient(90deg,#49352dcc,#49352d33),
+    url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=1500');
+    background-size: cover;
+    background-position: center;
+    min-height: 88vh;
+    display: none;
+    align-items: center;
+    color: white;
+}
+
+#home.active {
+    display: flex;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero-content h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 20px;
+    line-height: 1.7;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    background: #e99b6d;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: #b86e45;
+}
+
+/* COMMON */
+
+.heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.heading h1 {
+    font-size: 38px;
+    color: #b86e45;
+    margin-bottom: 12px;
+}
+
+.heading p {
+    color: #76645a;
+    font-size: 17px;
+}
+
+.about-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.about-content img {
+    width: 350px;
+    max-width: 100%;
+    border-radius: 25px;
+}
+
+.about-text {
+    max-width: 500px;
+    line-height: 2;
+    font-size: 17px;
+}
+
+/* SERVICES */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #0001;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card .emoji {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #b86e45;
+    margin-bottom: 12px;
+}
+
+.card p {
+    line-height: 1.7;
+}
+
+/* GALLERY */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.04);
+}
+
+/* CONTACT */
+
+.contact-box {
+    max-width: 550px;
+    background: white;
+    margin: auto;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #0001;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 15px;
+    margin: 12px 0;
+    border: 1px solid #e8b18d;
+    border-radius: 10px;
+    outline: none;
+}
+
+textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.contact-info {
+    text-align: center;
+    margin-top: 30px;
+    line-height: 2;
+}
+
+/* FOOTER */
+
+footer {
+    background: #49352d;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media(max-width:750px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+        font-size: 14px;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    section {
+        padding: 45px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🐾 PAWS AND TAILS</div>
+
+    <nav>
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('about')">About</a>
+        <a onclick="showPage('services')">Services</a>
+        <a onclick="showPage('gallery')">Gallery</a>
+        <a onclick="showPage('contact')">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME PAGE -->
+
+<section id="home" class="active">
+    <div class="hero-content">
+        <h1>Love, Care & Happy Paws! 🐶</h1>
+
+        <p>
+        Welcome to Paws and Tails!
+        Your pet deserves unlimited love,
+        happiness and the best care.
+        </p>
+
+        <button class="btn" onclick="showPage('services')">
+            Explore Services →
+        </button>
+    </div>
+</section>
+
+<!-- ABOUT PAGE -->
+
+<section id="about">
+    <div class="heading">
+        <h1>About Us 🐾</h1>
+        <p>We treat every pet like our own family.</p>
+    </div>
+
+    <div class="about-content">
+        <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=700">
+
+        <div class="about-text">
+            <h2>Welcome to Our Pet Family ❤️</h2>
+
+            <p>
+            Paws and Tails is a friendly pet care
+            destination dedicated to keeping pets
+            healthy, safe and happy.
+            </p>
+
+            <p>
+            Our goal is to provide love, comfort
+            and quality care for every little paw.
+            We believe pets are not just animals,
+            they are family!
+            </p>
+
+            <button class="btn" onclick="showPage('contact')">
+                Contact Us
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES PAGE -->
+
+<section id="services">
+    <div class="heading">
+        <h1>Our Services 🐕</h1>
+        <p>Everything your lovely pet needs!</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="emoji">🛁</div>
+            <h3>Pet Grooming</h3>
+            <p>Bathing, haircut, brushing and cleaning for your pets.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🍖</div>
+            <h3>Pet Food</h3>
+            <p>Nutritious food and healthy diet options for pets.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🏥</div>
+            <h3>Health Care</h3>
+            <p>Veterinary support and basic health care services.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🏠</div>
+            <h3>Pet Boarding</h3>
+            <p>Safe and comfortable stay for your lovely pets.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🎾</div>
+            <h3>Pet Training</h3>
+            <p>Fun training and activities for your furry friends.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">❤️</div>
+            <h3>Pet Care</h3>
+            <p>Special attention, love and care for every pet.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- GALLERY PAGE -->
+
+<section id="gallery">
+    <div class="heading">
+        <h1>Our Pet Gallery 📸</h1>
+        <p>Little paws, big happiness!</p>
+    </div>
+
+    <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=600">
+
+        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600">
+
+        <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=600">
+
+        <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?w=600">
+
+        <img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?w=600">
+
+        <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=600">
+    </div>
+</section>
+
+<!-- CONTACT PAGE -->
+
+<section id="contact">
+    <div class="heading">
+        <h1>Contact Us 💌</h1>
+        <p>We would love to hear from you!</p>
+    </div>
+
+    <div class="contact-box">
+        <form onsubmit="sendMessage(event)">
+
+            <input type="text"
+            placeholder="Your Name" required>
+
+            <input type="email"
+            placeholder="Your Email" required>
+
+            <input type="text"
+            placeholder="Your Pet Name">
+
+            <textarea placeholder="Your Message"
+            required></textarea>
+
+            <button type="submit" class="btn">
+                Send Message ❤️
+            </button>
+
+        </form>
+
+        <div class="contact-info">
+            <p>📧 pawsandtails@gmail.com</p>
+            <p>📞 +91 98765 43210</p>
+            <p>📍 Coimbatore, Tamil Nadu</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <h3>🐾 PAWS AND TAILS</h3>
+    <p>Where Every Paw Finds Love ❤️</p>
+    <p>© 2026 Paws and Tails. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// PAGE NAVIGATION
+
+function showPage(pageId) {
+
+    let pages = document.querySelectorAll("section");
+
+    pages.forEach(function(page) {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// CONTACT FORM
+
+function sendMessage(event) {
+
+    event.preventDefault();
+
+    alert("Thank you for contacting Paws and Tails! ❤️");
+
+    event.target.reset();
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Paws and Tails</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🐾 Paws and Tails</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="booking.html">Booking</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Welcome to Paws and Tails</h2>
+    <h3>Love, Care and Happiness for Your Pets!</h3>
+    <p>We provide the best care for your lovely pets.</p>
+    <a href="services.html" class="btn">Explore Services</a>
+    <a href="booking.html" class="btn">Book Now</a>
+</section>
+
+<section class="about">
+    <h2>About Us</h2>
+    <p>
+        Paws and Tails is a trusted pet care service.
+        We provide grooming, bathing, training and
+        health care for your beloved pets.
+    </p>
+</section>
+
+<footer>
+    <p>© 2026 Paws and Tails | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Our Services - Paws and Tails</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🐾 Paws and Tails</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="booking.html">Booking</a>
+    </nav>
+</header>
+
+<section class="services">
+    <h2>Our Pet Care Services</h2>
+
+    <div class="service-box">
+        <h3>🐶 Pet Grooming</h3>
+        <p>Professional grooming for your pets.</p>
+        <h4>₹500</h4>
+    </div>
+
+    <div class="service-box">
+        <h3>🛁 Pet Bathing</h3>
+        <p>Clean and refreshing bath for pets.</p>
+        <h4>₹300</h4>
+    </div>
+
+    <div class="service-box">
+        <h3>🐕 Pet Training</h3>
+        <p>Basic obedience and behaviour training.</p>
+        <h4>₹800</h4>
+    </div>
+
+    <div class="service-box">
+        <h3>🏥 Pet Health Care</h3>
+        <p>General health check-up and consultation.</p>
+        <h4>₹600</h4>
+    </div>
+
+    <a href="booking.html" class="btn">Book Your Service</a>
+</section>
+
+<footer>
+    <p>© 2026 Paws and Tails</p>
+</footer>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking - Paws and Tails</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🐾 Paws and Tails</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="booking.html">Booking</a>
+    </nav>
+</header>
+
+<section class="booking">
+    <h2>Book Your Pet Care Service</h2>
+
+    <form id="bookingForm">
+
+        <input type="text" placeholder="Your Name"
+        required>
+
+        <input type="email" placeholder="Email Address"
+        required>
+
+        <input type="text" placeholder="Pet Name"
+        required>
+
+        <select required>
+            <option value="">Select Pet Type</option>
+            <option>Dog</option>
+            <option>Cat</option>
+            <option>Other</option>
+        </select>
+
+        <select required>
+            <option value="">Select Service</option>
+            <option>Pet Grooming</option>
+            <option>Pet Bathing</option>
+            <option>Pet Training</option>
+            <option>Pet Health Care</option>
+        </select>
+
+        <input type="date" required>
+
+        <input type="time" required>
+
+        <textarea placeholder="Additional Message"></textarea>
+
+        <button type="submit">Confirm Booking</button>
+
+    </form>
+
+    <p id="message"></p>
+</section>
+
+<footer>
+    <p>© 2026 Paws and Tails</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff8ef;
+    color: #49352b;
+}
+
+header {
+    background: #795548;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 28px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffcc80;
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: #f5d6b4;
+}
+
+.hero h2 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.hero h3 {
+    margin-bottom: 15px;
+}
+
+.hero p {
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: #795548;
+    color: white;
+    padding: 12px 25px;
+    margin: 10px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.btn:hover {
+    background: #4e342e;
+}
+
+.about, .services, .booking {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.about p {
+    margin: 20px auto;
+    max-width: 650px;
+    line-height: 1.7;
+}
+
+.service-box {
+    display: inline-block;
+    background: white;
+    padding: 30px;
+    margin: 15px;
+    width: 230px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #ddd;
+}
+
+.service-box h3 {
+    margin-bottom: 15px;
+}
+
+.service-box p {
+    margin-bottom: 15px;
+}
+
+.booking form {
+    max-width: 450px;
+    margin: 25px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input, select, textarea {
+    padding: 13px;
+    border: 1px solid #c9a58b;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+button {
+    background: #795548;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #4e342e;
+}
+
+#message {
+    color: green;
+    font-weight: bold;
+}
+
+footer {
+    background: #795548;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 5px;
+    }
+
+    .hero h2 {
+        font-size: 28px;
+    }
+}
+
+document.getElementById("bookingForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    alert("Your booking request has been submitted successfully!");
+
+    document.getElementById("message").innerHTML =
+        "Thank you! Your pet care booking request is received.";
+
+    this.reset();
+
+});

@@ -1,0 +1,469 @@
+package com.pawsandtails;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class PawsTailsApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(PawsTailsApplication.class, args);
+    }
+}
+package com.pawsandtails;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+@Controller
+public class WebsiteController {
+
+    @GetMapping("/")
+    public String home() {
+        return "index";
+    }
+
+    @GetMapping("/services")
+    public String services() {
+        return "services";
+    }
+
+    @GetMapping("/booking")
+    public String booking() {
+        return "booking";
+    }
+
+    @GetMapping("/about")
+    public String about() {
+        return "about";
+    }
+
+    @PostMapping("/booking")
+    public String submitBooking(
+            @RequestParam String ownerName,
+            @RequestParam String petName,
+            @RequestParam String service,
+            @RequestParam String bookingDate,
+            @RequestParam String phone,
+            Model model) {
+
+        model.addAttribute("ownerName", ownerName);
+        model.addAttribute("petName", petName);
+        model.addAttribute("service", service);
+        model.addAttribute("bookingDate", bookingDate);
+        model.addAttribute("phone", phone);
+
+        return "confirmation";
+    }
+}
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Paws&Tails - Home</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav>
+    <h2>🐾 Paws&Tails</h2>
+    <a href="/">Home</a>
+    <a href="/services">Services</a>
+    <a href="/booking">Booking</a>
+    <a href="/about">About</a>
+</nav>
+
+<section class="hero">
+    <h1>Welcome to Paws&Tails</h1>
+    <h2>Happy Pets, Happy Hearts!</h2>
+
+    <p>
+        We provide loving and professional
+        pet care services for your lovely pets.
+    </p>
+
+    <a href="/services" class="btn">Explore Services</a>
+    <a href="/booking" class="btn">Book Now</a>
+</section>
+
+<section class="content">
+    <h1>Why Choose Us?</h1>
+    <p>We provide safe, friendly and loving
+       care for every pet.</p>
+
+    <h3>🐶 Professional Pet Care</h3>
+    <h3>🐱 Friendly Environment</h3>
+    <h3>❤️ Love and Attention</h3>
+</section>
+
+<footer>
+    <p>© 2026 Paws&Tails. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Our Services</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav>
+    <h2>🐾 Paws&Tails</h2>
+    <a href="/">Home</a>
+    <a href="/services">Services</a>
+    <a href="/booking">Booking</a>
+    <a href="/about">About</a>
+</nav>
+
+<section class="content">
+    <h1>Our Pet Care Services</h1>
+
+    <div class="service">
+        <h2>🛁 Pet Grooming</h2>
+        <p>Bathing, cleaning and hair trimming.</p>
+        <h3>Price: ₹499</h3>
+    </div>
+
+    <div class="service">
+        <h2>🩺 Health Checkup</h2>
+        <p>Basic wellness check for your pets.</p>
+        <h3>Price: ₹699</h3>
+    </div>
+
+    <div class="service">
+        <h2>🎾 Pet Day Care</h2>
+        <p>Safe playtime and pet supervision.</p>
+        <h3>Price: ₹399</h3>
+    </div>
+
+    <div class="service">
+        <h2>🐕 Dog Walking</h2>
+        <p>Daily walking and outdoor activities.</p>
+        <h3>Price: ₹199</h3>
+    </div>
+
+    <a href="/booking" class="btn">Book Your Service</a>
+</section>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pet Booking</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav>
+    <h2>🐾 Paws&Tails</h2>
+    <a href="/">Home</a>
+    <a href="/services">Services</a>
+    <a href="/booking">Booking</a>
+    <a href="/about">About</a>
+</nav>
+
+<section class="booking">
+    <h1>Book Your Pet Service</h1>
+
+    <form action="/booking" method="post">
+
+        <label>Owner Name</label>
+        <input type="text" name="ownerName"
+               placeholder="Enter your name" required>
+
+        <label>Pet Name</label>
+        <input type="text" name="petName"
+               placeholder="Enter pet name" required>
+
+        <label>Select Service</label>
+        <select name="service" required>
+            <option value="">Choose Service</option>
+            <option>Pet Grooming</option>
+            <option>Health Checkup</option>
+            <option>Pet Day Care</option>
+            <option>Dog Walking</option>
+        </select>
+
+        <label>Booking Date</label>
+        <input type="date" name="bookingDate" required>
+
+        <label>Phone Number</label>
+        <input type="tel" name="phone"
+               placeholder="Enter phone number" required>
+
+        <button type="submit">Confirm Booking</button>
+
+    </form>
+</section>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Booking Confirmation</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<section class="content">
+
+    <h1>🎉 Booking Successful!</h1>
+
+    <h2>Thank You, <span th:text="${ownerName}"></span>!</h2>
+
+    <p>Pet Name:
+        <span th:text="${petName}"></span>
+    </p>
+
+    <p>Service:
+        <span th:text="${service}"></span>
+    </p>
+
+    <p>Booking Date:
+        <span th:text="${bookingDate}"></span>
+    </p>
+
+    <p>Phone:
+        <span th:text="${phone}"></span>
+    </p>
+
+    <a href="/" class="btn">Back to Home</a>
+
+</section>
+
+</body>
+</html>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff8f0;
+    color: #333;
+}
+
+/* Navigation */
+
+nav {
+    background-color: #426b55;
+    padding: 20px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+nav h2 {
+    color: white;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffd5b5;
+}
+
+/* Home Page */
+
+.hero {
+    background-color: #e7f0e8;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    color: #426b55;
+}
+
+.hero h2 {
+    margin: 20px;
+    color: #d47c5c;
+}
+
+.hero p {
+    margin: 20px;
+    font-size: 18px;
+}
+
+/* Buttons */
+
+.btn {
+    display: inline-block;
+    background-color: #d47c5c;
+    color: white;
+    padding: 12px 25px;
+    margin: 15px 5px;
+    text-decoration: none;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #426b55;
+}
+
+/* Content */
+
+.content {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.content h1 {
+    color: #426b55;
+    margin-bottom: 25px;
+}
+
+.content h3 {
+    margin: 20px;
+}
+
+/* Services */
+
+.service {
+    display: inline-block;
+    background-color: white;
+    width: 260px;
+    padding: 25px;
+    margin: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px #00000015;
+}
+
+.service h2 {
+    color: #d47c5c;
+    margin-bottom: 15px;
+}
+
+.service p {
+    margin-bottom: 15px;
+}
+
+/* Booking */
+
+.booking {
+    width: 90%;
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 35px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #00000015;
+}
+
+.booking h1 {
+    text-align: center;
+    color: #426b55;
+    margin-bottom: 25px;
+}
+
+.booking label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.booking input,
+.booking select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.booking button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    background-color: #426b55;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.booking button:hover {
+    background-color: #d47c5c;
+}
+
+/* Footer */
+
+footer {
+    background-color: #426b55;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+/* Mobile Responsive */
+
+@media(max-width: 600px) {
+
+    nav {
+        flex-direction: column;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .service {
+        width: 90%;
+    }
+
+    .booking {
+        width: 92%;
+    }
+}
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.pawsandtails</groupId>
+    <artifactId>paws-tails</artifactId>
+    <version>1.0.0</version>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.5</version>
+    </parent>
+
+    <properties>
+        <java.version>17</java.version>
+    </properties>
+
+    <dependencies>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-thymeleaf</artifactId>
+        </dependency>
+
+    </dependencies>
+
+</project>
+mvn spring-boot:run
